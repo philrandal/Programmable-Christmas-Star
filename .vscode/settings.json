@@ -1,0 +1,4 @@
+{
+    "github.copilot.chat.byok.ollamaEndpoint": "http://openwebui.cnsoft-online.com:11434",
+    "gitlens.ai.ollama.url": "http://openwebui.cnsoft-online.com:11434"
+}
