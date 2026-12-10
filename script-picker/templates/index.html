@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pi Programmable Christmas Star</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: sans-serif; margin: 2rem; background: #f4f4f4; }
+        .card { background: #fff; padding: 2rem; border-radius: 10px; max-width: 480px; margin: auto; box-shadow: 0 2px 5px rgba(0,0,0,.1); }
+        select, button { width: 100%; padding: 10px; margin: 10px 0; font-size: 16px; }
+        button { background: #007bff; color: #fff; border: none; cursor: pointer; border-radius: 5px; }
+        button:hover { background: #0056b3; }
+        .status { margin-top: 15px; padding: 10px; background: #e9ecef; border-radius: 5px; font-size: 14px; }
+        .running { color: #0a7d2c; font-weight: bold; }
+        .stopped { color: #a12222; font-weight: bold; }
+        .empty  { color: #a12222; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2><center>Pi Programmable Christmas Star</center></h2>
+
+        {% if scripts %}
+        <form method="POST">
+            <select name="script">
+                <option value="">-- Stop / none --</option>
+                {% for s in scripts %}
+                <option value="{{ s.file }}" {% if s.file == selected %}selected{% endif %}>
+                    {{ s.desc }}
+                </option>
+                {% endfor %}
+            </select>
+            <button type="submit">Apply</button>
+        </form>
+        {% else %}
+        <p class="empty">
+            No scripts found. Edit <code>scripts.conf</code> to add entries, e.g.<br>
+            <code>weather.py&nbsp;&nbsp;&nbsp;Shows current weather</code>
+        </p>
+        {% endif %}
+
+        <div class="status">
+            Selected: <strong>{{ selected or 'none' }}</strong><br>
+            Running: <span id="running" class="stopped">…</span>
+        </div>
+    </div>
+
+    <script>
+        async function poll() {
+            try {
+                const r = await fetch('/status');
+                const d = await r.json();
+                const el = document.getElementById('running');
+                if (d.running && d.pid) {
+                    el.textContent = `${d.running} (pid ${d.pid})`;
+                    el.className = 'running';
+                } else {
+                    el.textContent = 'nothing';
+                    el.className = 'stopped';
+                }
+            } catch (e) {}
+        }
+        poll();
+        setInterval(poll, 2000);
+    </script>
+</body>
+</html>
+
