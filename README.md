@@ -1,4 +1,6 @@
-## Made my own class 'star2.py' as I couldn't make the star.py do anything I wanted it to. Haven't done anything with the pwm as I didn't think it looked very good.
+## Look in script-picker for simple web app to control the star (thanks, DeepSeek)
+
+# Made my own class 'star2.py' as I couldn't make the star.py do anything I wanted it to. Haven't done anything with the pwm as I didn't think it looked very good.
 
 * 'star2.py' has a number of patterns already defined.
 
