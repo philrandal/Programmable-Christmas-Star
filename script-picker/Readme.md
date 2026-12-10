@@ -9,7 +9,9 @@ wget https://github.com/philrandal/Programmable-Christmas-Star/archive/refs/head
 unzip master
 
 mv Programmable-Christmas-Star-master Programmable-Christmas-Star
+
 mv Programmable-Christmas-Star/script-picker .
+
 cd script-picker
 
 sudo cp etc/systemd/system/scr* /etc/systemd/system/
@@ -17,6 +19,7 @@ sudo cp etc/systemd/system/scr* /etc/systemd/system/
 sudo systemctl daemon-reload
 
 sudo systemctl enable --now script-picker-supervisor-service
+
 sudo systemctl enable --now script-picker-web.service
 
 point your web browser at http://<ip address>/
