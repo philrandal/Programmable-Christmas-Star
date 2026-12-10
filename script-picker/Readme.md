@@ -21,7 +21,7 @@ Point your web browser at http://your-ip-address/
 
 Enjoy
 
-Drop your scripts in the scripts subdirectory, and add a line in scripts.conf to add it to the pulldown menu.
+Drop your script into the scripts subdirectory, and add a line in scripts.conf to add it to the pulldown menu.
 
 ```
 my_script.py My fancy script
