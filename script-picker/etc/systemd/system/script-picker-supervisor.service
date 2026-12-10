@@ -1,0 +1,16 @@
+[Unit]
+Description=Script Picker Supervisor
+After=network.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/script-picker
+ExecStart=/usr/bin/python3 /home/pi/script-picker/supervisor.py
+Restart=always
+RestartSec=3
+# Make sure children get cleaned up with the supervisor
+KillMode=control-group
+
+[Install]
+WantedBy=multi-user.target
+
