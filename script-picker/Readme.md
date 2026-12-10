@@ -17,6 +17,12 @@ sudo systemctl enable --now script-picker-supervisor.service
 sudo systemctl enable --now script-picker-web.service
 ```
 
-point your web browser at http://your-ip-address/
+Point your web browser at http://your-ip-address/
 
-enjoy
+Enjoy
+
+Drop your scripts in the scripts subdirectory, and add a line in scripts.conf to add it to the pulldown menu.
+
+```
+my_script.py My fancy script
+```
