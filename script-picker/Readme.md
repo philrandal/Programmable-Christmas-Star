@@ -22,6 +22,6 @@ sudo systemctl enable --now script-picker-supervisor-service
 
 sudo systemctl enable --now script-picker-web.service
 
-point your web browser at http://your ip address/
+point your web browser at http://your-ip-address/
 
 enjoy
